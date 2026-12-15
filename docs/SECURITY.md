@@ -2,24 +2,24 @@
 
 ## Threat model
 
-`io.github.trysac:junit-llm-evals` is a pure library without I/O. The main risks are:
+`io.github.trysac:junit-llm-evals` is a pure library without network access. Its only I/O is reading a fixture properties file in `Evals.loadFixtures`.
 
-- **Supply chain**: a compromised dependency, Maven plugin or CI action. Mitigation: standard
-  library only, every plugin and dependency pinned to an exact version in `pom.xml`, OSV-Scanner
-  over every artifact Maven resolves and over `pom.xml` in the gates, Dependabot weekly updates,
-  actions pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: command injection, unsafe deserialization, disabled TLS verification.
-  Mitigation: Error Prone and javac `-Xlint:all` with warnings as errors, and the factory's Semgrep
-  rules (`.semgrep/factory-rules.yml`, `nosemgrep` ignored); fix the code instead of silencing it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and throw
-  explicit, documented exceptions; never deserialize untrusted bytes with `ObjectInputStream`;
-  never start a shell with untrusted data.
+Defended:
 
-## Publishing
+- **Oversized input**: text longer than `Evals.MAX_TEXT` (100000 characters) throws `too_large`; regex patterns longer than 500 characters throw `bad_regex`.
+- **Regular expression cost**: matching runs through a deadline-checking character sequence and aborts with `regex_timeout` after 2 seconds. This limits catastrophic backtracking only while the regex engine reads characters; it is not a hard CPU bound.
+- **Deep or malformed JSON**: the bounded parser rejects nesting deeper than 32 levels and malformed input with `bad_json`, and `jsonSchema` then returns false.
+- **Unsafe deserialization**: none; JSON is parsed by a small internal parser and no `ObjectInputStream` is used.
 
-Releases are git tags; publishing to Maven Central needs a namespace account and a signing key,
-which are never stored in the repository.
+Not defended:
+
+- The library does not authenticate or sanitize fixture files; `loadFixtures` trusts the file it is given.
+- The JSON parser accepts number and literal tokens loosely and does not validate full JSON grammar; `jsonSchema` checks only the top-level object's fields and types.
+- The regex timeout is advisory and cannot interrupt a single long engine step.
+- Regex results are cached without an eviction bound, so many distinct patterns grow memory.
+
+## Supply chain
+
+The library has no runtime dependencies. Build plugins are pinned in `pom.xml`, and the factory gates run OSV-Scanner and `gitleaks`.
 
 To report a vulnerability, see [SECURITY.md](../SECURITY.md).
