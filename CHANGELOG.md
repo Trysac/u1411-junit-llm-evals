@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add eval assertions, recorded fixture replay, pass-rate threshold and deterministic report.
 - Initial project structure from the factory utility template.
