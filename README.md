@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Trysac/u1411-junit-llm-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u1411-junit-llm-evals/actions/workflows/ci.yml)
 
-Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report, usable with Spring AI
+Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report
 
 ## Problem
 

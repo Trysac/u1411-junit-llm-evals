@@ -12,7 +12,7 @@
   <packaging>jar</packaging>
 
   <name>junit-llm-evals</name>
-  <description>Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report, usable with Spring AI</description>
+  <description>Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report</description>
   <url>https://github.com/Trysac/u1411-junit-llm-evals</url>
   <licenses>
     <license>
