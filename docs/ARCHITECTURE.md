@@ -2,29 +2,26 @@
 
 ## Purpose
 
-`io.github.trysac:junit-llm-evals` is a small, dependency-free Java library: Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report, usable with Spring AI
+`io.github.trysac:junit-llm-evals` is a small, dependency-free Java library providing assertion functions, recorded-fixture replay, a pass-rate threshold and a deterministic report for prompt evals written as JUnit 5 tests.
 
 ## Shape
 
 ```text
 caller code --> package io.github.trysac.junit_llm_evals (src/main/java)
                     |
-                    +-- final classes with static, pure functions; no I/O, no global mutable state
-                    +-- package-private helpers (optional)
+                    +-- Evals: static assertions, fixtures, suite runner, report
+                    +-- Text: normalize helper
+                    +-- EvalException, BlankInputException: errors
+                    +-- Json (package-private): bounded JSON parser for jsonSchema
 ```
 
-- **Public API**: every `public` class and member of the package. Package-private classes may
-  change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`; null arguments throw `NullPointerException`.
-  The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
+- **Public API**: the public classes `Evals`, `Text`, `EvalException` and `BlankInputException`.
+- **Errors**: invalid input throws `EvalException` (with a stable code) or `BlankInputException`; null arguments throw `NullPointerException`. The library never prints or exits.
+- **Side effects**: `Evals.loadFixtures` reads one properties file; no other I/O. Regex results are cached in a static concurrent map.
 
 ## Quality contract
 
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+`scripts/Check.java` defines the gates; see [TESTING.md](TESTING.md).
 
 ## Decisions
 

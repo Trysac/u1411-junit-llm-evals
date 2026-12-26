@@ -1,16 +1,15 @@
 # junit-llm-evals
 
-> Prompt evals as JUnit 5 tests: semantic and format assertions, recorded fixtures, per-suite thresholds and a report, usable with Spring AI Maven artifact `io.github.trysac:junit-llm-evals`, Java package
-> `io.github.trysac.junit_llm_evals`, MIT licensed, Java >= 21, standard library only.
+> Prompt eval assertions, recorded fixtures, pass-rate threshold and report for JUnit 5 tests. Maven artifact `io.github.trysac:junit-llm-evals`, Java package `io.github.trysac.junit_llm_evals`, MIT licensed, Java >= 21, standard library only.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, install, usage example, public API
+- [Architecture](docs/ARCHITECTURE.md): shape of the library
+- [Security](docs/SECURITY.md): threat model and limits
+- [Testing](docs/TESTING.md): tests that exist and how to run them
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective and scope
